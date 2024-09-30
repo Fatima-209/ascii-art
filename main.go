@@ -8,11 +8,15 @@ import (
 
 func main() {
 	arg := os.Args
+	text := arg[1]
 	if len(arg) != 2 {
 		fmt.Println("Error args length")
 		return
 	}
-	text := arg[1]
+	if !TextHandle(text) {
+		fmt.Println("Error: ASCII characters only")
+		return
+	}
 	Read("standard.txt")
 	lines := strings.Split(text, "\\n")
 	for _, line := range lines {
