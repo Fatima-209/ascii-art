@@ -15,17 +15,17 @@ func PrintAsciiArt(text string) {
 			fmt.Println() // Print an empty line for empty input
 			continue
 		}
-
+		
 		// Print corresponding ASCII art for each character in the line
 		for i := 0; i < 8; i++ {
 			outputString := ""
 			for _, char := range line {
 				if char < 32 || char > 126 {
-					continue 
+					continue
 				}
-				outputString += art[int(char)-32][i] 
+				outputString += art[int(char)-32][i]
 			}
-			fmt.Println(outputString) 
+			fmt.Println(outputString)
 		}
 	}
 }

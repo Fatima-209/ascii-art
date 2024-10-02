@@ -1,31 +1,25 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"os"
 	"strings"
+	"unicode"
 )
 
 func main() {
 	arg := os.Args
-	text := arg[1]
+	
 	if len(arg) != 2 {
-		fmt.Println("Error args length")
+		fmt.Println("Error: args length should be 2")
 		return
 	}
+	text := arg[1]
 	if !TextHandle(text) {
 		fmt.Println("Error: ASCII characters only")
 		return
 	}
 	Read("standard.txt")
-	lines := strings.Split(text, "\\n")
-	for _, line := range lines {
-		if line == "" {
-			fmt.Println()
-			continue
-		} else {
-			fmt.Println(line)
-		}
-	}
-
+	PrintAsciiArt(text)
 }

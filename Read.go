@@ -19,10 +19,10 @@ func Read(filename string) {
 
 	scanner := bufio.NewScanner(file)
 	count := 0
-	// loops through each line
+
 	for scanner.Scan() {
 		line := scanner.Text()
-		// seperation (line) between characters
+		
 		if line == "" {
 			if count > 0 {
 				art = append(art, array)
