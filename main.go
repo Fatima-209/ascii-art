@@ -1,34 +1,22 @@
 package main
 
 import (
-
+	ascii "ascii/Functions"
 	"fmt"
 	"os"
-	"strings"
-
 )
 
 func main() {
 	arg := os.Args
-	text := arg[1]
 	if len(arg) != 2 {
-		fmt.Println("Error args length")
+		fmt.Println("Error: args length should be 2")
 		return
 	}
-	
-	if !TextHandle(text) {
+	text := arg[1]
+	if !ascii.TextHandle(text) {
 		fmt.Println("Error: ASCII characters only")
 		return
 	}
-	Read("standard.txt")
-	lines := strings.Split(text, "\\n")
-	for _, line := range lines {
-		if line == "" {
-			fmt.Println()
-			continue
-		} else {
-			fmt.Println(line)
-		}
-	}
-
-}
+	ascii.Read("standard.txt")
+	ascii.PrintAsciiArt(text)
+}	
