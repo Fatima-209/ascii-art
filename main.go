@@ -19,4 +19,4 @@ func main() {
 	}
 	ascii.Read("standard.txt")
 	ascii.PrintAsciiArt(text)
-}	
+}

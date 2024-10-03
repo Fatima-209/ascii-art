@@ -8,6 +8,8 @@ import (
 // newLine = bool to indicate weather to handle a \n or not
 // lines = To print a new line before the outpur or not
 func PrintAsciiArt(text string) {
+	// Replace literal "\n" with actual newline characters
+	text = strings.ReplaceAll(text, `\n`,"\n")
 	userLines := strings.Split(text, "\n")
 	for _, line := range userLines {
 		if line == "" {
@@ -25,5 +27,6 @@ func PrintAsciiArt(text string) {
 			}
 			fmt.Println(outputString)
 		}
+
 	}
 }
