@@ -8,11 +8,13 @@ import (
 
 func main() {
 	arg := os.Args
+	text := arg[1]
+	
 	if len(arg) != 2 {
 		fmt.Println("Error: args length should be 2")
 		return
 	}
-	text := arg[1]
+	
 	if !ascii.TextHandle(text) {
 		fmt.Println("Error: ASCII characters only")
 		return
